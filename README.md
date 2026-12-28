@@ -3,7 +3,7 @@ A community-based effort to better understand the recent proof of the [strong th
 
 The Kadison-Singer theorem is a key tool used in the proof. Our main focus is not on simplifying and understanding the proof of Kadison-Singer, as there are already many human-generated resources on this, however we are open to exploring this if it arises. 
 
-Anyone is welcome to contribute via pull requests and issues. There will be a related Simons workshop March 8th - 12th, 2027. If you are interested in attending please fill out [this form](https://docs.google.com/forms/d/e/1FAIpQLSeiUgV6t-_4xMFxSfWkBcbtK1tEDRqoVlFgaU7z2sy_ywPAgQ/viewform).
+Anyone is welcome to contribute via pull requests and issues. Contact nklei1@bu.edu to get added to the repository to make contributing easier. There will be a related Simons workshop March 8th - 12th, 2027. If you are interested in attending please fill out [this form](https://docs.google.com/forms/d/e/1FAIpQLSeiUgV6t-_4xMFxSfWkBcbtK1tEDRqoVlFgaU7z2sy_ywPAgQ/viewform).
 
 ## File Structure
 
