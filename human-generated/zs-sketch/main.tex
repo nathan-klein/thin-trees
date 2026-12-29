@@ -1,0 +1,765 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,xcolor}
+\usepackage{amssymb}
+\usepackage{bm,float}
+\usepackage{dsfont}
+%\usepackage[inline]{showlabels}
+\usepackage{authblk}
+\usepackage{fullpage,caption,wrapfig}
+\usepackage{comment}
+\usepackage{mathtools}
+\usepackage[shortlabels]{enumitem}
+%\usepackage{complexity}
+\usepackage[backend=bibtex, style=trad-alpha, backref=true,maxbibnames=99, url=true]{biblatex} 
+\usepackage{bbm}
+\usepackage{tikz}
+\usepackage{subcaption}
+\usepackage{thm-restate}
+\usepackage{nicefrac}
+
+\usepackage{nag,tikz}
+\usetikzlibrary{calc}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{shapes, patterns, decorations, fit, intersections, arrows, automata, positioning}
+%
+
+\usepackage{algorithm,algpseudocode}
+\usepackage{multicol}
+\usepackage[scaled]{helvet} % ss
+%\usepackage{courier} % tt
+%\normalfont
+%\usepackage[T1]{fontenc}
+\usepackage{amsthm}
+%\usepackage{thmtools} 
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=violet,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=blue,
+    pdffitwindow=true,
+}\usepackage[capitalize, nameinlink]{cleveref}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+% --- Theorems
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\newtheorem{claim}[theorem]{Claim}
+\Crefname{claim}{Claim}{Claims}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\old}[1]{}
+\def\cR{{\cal R}}
+\newcommand{\rank}{\text{rank}}
+\newcommand{\poly}{\text{poly}}
+\newcommand{\OPT}{\textsf{OPT}}
+\newcommand{\st}{\text{s.t.}}
+\newcommand{\cross}{\textsc{cross}}
+\newcommand{\covers}{\textsc{covers}}
+
+% math notation
+\newcommand{\R}{\ensuremath{\mathbb R}}
+\newcommand{\Z}{\ensuremath{\mathbb Z}}
+\newcommand{\mC}{\ensuremath{\mathbb C}}
+\newcommand{\N}{\ensuremath{\mathbb N}}
+\newcommand{\F}{\ensuremath{\mathcal F}}
+\newcommand{\SymGrp}{\ensuremath{\mathfrak S}}
+\newcommand{\hP}[1]{{\widehat{\bf P}}\left[#1\right]}
+\renewcommand{\P}[1]{{\mathbb{P}}\left[#1\right]}
+\newcommand{\PP}[2]{{\mathbb{P}}_{#1}\left[#2\right]}
+\newcommand{\bP}[1]{{\bf P}\left[#1\right]}
+\newcommand{\sP}[1]{{\bf P}^* \left[#1\right]}
+\newcommand{\sPP}[2]{{\bf P}^{*}_{#1}\left[#2\right]}
+\newcommand{\hPP}[2]{{\widehat{\bf P}}_{#1}\left[#2\right]}
+\newcommand{\bPP}[2]{{\bf P}_{#1}\left[#2\right]}
+\newcommand{\kPPP}[3]{{\widehat{\bf P}}^{#2}_{#1}\left[#3\right]}
+\newcommand{\kEEE}[3]{{\widehat{\bf E}}^{#2}_{#1}\left[#3\right]}
+\newcommand{\I}[1]{ {\mathbb{I}}\left\{#1\right\} }
+
+\newcommand{\E}[1]{{\mathbb{E}}\left[#1\right]}
+\newcommand{\EE}[2]{{\mathbb{E}}_{#1}\left[#2\right]}
+\newcommand{\bE}[1]{{\bf E}\left[#1\right]}
+\newcommand{\hEE}[2]{{\widehat{\bf E}}_{#1}\left[#2\right]}
+\newcommand{\hE}[1]{{\widehat{\bf E}}\left[#1\right]}
+\newcommand{\bEE}[2]{{\bf E}_{#1}\left[#2\right]}
+\def\sK{{\bf K}^*}
+\newcommand{\size}[1]{\ensuremath{\left|#1\right|}}
+\newcommand{\ceil}[1]{\ensuremath{\left\lceil#1\right\rceil}}
+\newcommand{\floor}[1]{\ensuremath{\left\lfloor#1\right\rfloor}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\ess}[1]{{ S_{0}, \ldots, S_{#1} }}
+\renewcommand{\path}[2]{{ S_{#1}, \ldots, S_{#2} }}
+\newcommand{\setvol}[1]{\vol(S_{#1})}
+\def\argmax{\textup{argmax}}
+% extra math
+\newcommand{\nE}[1]{{\mathbb{E}_{\nu}}\left[#1\right]}
+\newcommand{\tE}[1]{{\mathbb{E}_{\tau}}\left[#1\right]}
+
+\newcommand{\todo}[1]{{\color{red!50!black}\em \small [TODO: #1]}}
+
+\def\bzero{{\bf 0}}
+\def\ortho{\perp}
+\def\bone{{\bf 1}}
+%\def\vol{d}
+\def\reff{{\textup{Reff}}}
+\def\bpsi{{\bm{\pi}}}
+\def\b1{{\bf 1}}
+\def\1{{\bf 1}}
+\def\bx{{\bf x}}
+\def\bw{{\bf w}}
+\def\bzeta{{\bm{\zeta}}}
+\def\by{{\bf y}}
+\def\bz{{\bf z}}
+\def\br{{\bf r}}
+\def\ba{{\bf a}}
+\def\cB{{\cal B}}
+\def\oS{{\overline{S}}}
+\def\Benczur{Benczur}
+\def\bb{{\bf b}}
+\def\C{{\cal C}}
+\def\bK{{\bf K}}
+\def\hK{{\widehat{\bf K}}}
+\def\spsize{l}
+\def\bS{{\overline{S}}}
+%\def\inside{\varphi}
+\def\phiin{\phi_{\text{in}}}
+\def\phiout{\phi_{\text{out}}}
+\def\eps{{\epsilon}}
+\def\cD{{\cal D}}
+\def\cI{{\cal I}}
+\def\cH{{\cal H}}
+\def\cT{{\cal T}}
+\def\bl{{\bf{\lambda}}}
+\def\cM{{\cal M}}
+\def\cF{{\cal F}}
+\def\cA{{\cal A}}
+\def\cN{{\cal N}}
+\def\nd{d^\diamond}
+\def\cE{{\cal E}}
+\def\cost{c}
+\def\cL{{\cal L}}
+\def\cS{{\cal S}}
+\def\cp{\tau}
+%\def\setminus{-}
+\def\R{\mathbb{R}}
+\def\cR{{\mathcal{R}}}
+\def\G{{\cal G}}
+\def\mass{{\cal M}}
+\def\cP{{\cal P}}
+\def\cJ{{\cal J}}
+\def\con{\Delta}
+\def\inatom{V_{\text{in}}}
+\def\outatom{V_{\out}}
+\def\girth{g}
+\def\cC{{\cal C}}
+\newcommand{\norm}[1]{\|#1\|}
+\def\bbe{{\bf e}}
+\def\bbf{{\bf f}}
+\def\bbg{{\bf g}}
+\def\bbh{{\bf h}}
+\def\SAd{{\text{SA}^d}}
+
+\def\gensam{{\textup{\texttt{GenerateSample}}}}
+\def\Evo{{\textup{\texttt{ParESP}}}}
+\def\SSE{{\textup{\texttt{Threshold}}}}
+\def\nibble{{\textup{\texttt{Nibble}}}}
+\def\targetset{A}
+\def\cactus{K}
+
+\newcommand{\SH}[1]{{\bf [[\textcolor{blue}{SH: #1}]]}}
+\newcommand{\sh}[1]{{\bf{\color{blue}#1}}}
+\newcommand{\ms}[1]{{\bf{\color{cyan}#1}}}
+\newcommand{\msout}[1]{{\sout{\color{red}#1}}}
+\newcommand{\candelete}[1]{{{\color{green}#1}}}
+
+
+\newcommand{\Red}{\textsc{Red}}
+\newcommand{\Green}{\textsc{Green}}
+\newcommand{\MakeL}{\textsc{MakeLam}}
+
+\newcommand{\nmcrel}{\nmcuts}
+
+\newcommand{\lam}{\cL}
+
+\newcommand{\declareperson}[1]{\expandafter\newcommand\csname#1\endcsname[1]{\textcolor{orange}{#1: ##1}}}
+
+\addbibresource{ref.bib} %change to ../tsp.bib when finished
+\hyphenation{OpenAI}
+\DeclareFieldFormat{titlecase}{#1} % keep titles' capitalization as in the .bib
+\AtEveryBibitem{%
+  \clearfield{issn}%
+  \iffieldundef{doi}{}{\clearfield{url}}% DOI suffices
+  \ifentrytype{inproceedings}{\clearname{editor}\clearlist{publisher}\clearlist{location}\clearfield{series}\clearfield{volume}}{}%
+}
+
+\newcommand{\Pst}{P_{\mathrm{st}}}
+\newcommand{\Pmat}{P_{\Matroid}}
+\newcommand{\Pbase}{B_{\Matroid}}
+\newcommand{\Pstdom}{\Pst^{\uparrow}}
+%\newcommand{\equation}[1]{\begin{itemize} #1 \end{itemize}}
+
+
+\newcommand{\nmshores}{\widetilde{\mathcal{N}}}
+\newcommand{\inside}{\mathcal{I}}
+\newcommand{\outside}{\mathcal{O}}
+\def\atoms{\mathcal{A}}
+\addbibresource{thintree.bib}
+% END MACRO DEFINITIONS
+
+
+
+
+% uncomment this if you want numeration like Lemma 1 rather than Lemma 1.1 (or worse, 0.1 if there is no section)
+%\renewtheorem{theorem}{Theorem}%[section]
+
+\hypersetup{ colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=blue, }
+
+
+\newcommand{\nmcuts}{\mathcal{N}}
+
+\title{Strong Thin Tree Conjecture Proof Sketch}
+\author{Zi Song Yeoh}
+\begin{document}
+\maketitle
+\section{Introduction}
+In this writeup, we give an overview of OpenAI's recent proof of the strong thin tree conjecture. Currently, the writeup uses some machinery from \cite{AnariOveisGharan2015EffectiveResistance} as a black box and omits some details (especially in \Cref{subsec:shortcut-matrix}), but hopefully gives an overview on what ingredients go into the proof of the strong thin tree conjecture.
+
+The strong thin tree conjecture (now a theorem) is the following statement:
+\begin{theorem}\cite{OpenAI2026StrongThinTree}\label{thm:strong-thin-tree}
+    Let $G$ be a $k$-edge-connected graph. Then, it has a spanning tree $T$ such that $|\delta_T(S)| \le O(1/k) \cdot |\delta_G(S)|$ for all proper nonempty subsets $S$ of $V(G)$.
+\end{theorem}
+The proof builds on previous work by Anari and Oveis Gharan~\cite{AnariOveisGharan2015EffectiveResistance}, which proved the following weaker statement:
+\begin{theorem}\cite{AnariOveisGharan2015EffectiveResistance}\label{thm:thin-tree-progress}
+    Let $G$ be a $k$-edge-connected graph. Then, it has a spanning tree $T$ such that $|\delta_T(S)| \le O(\poly(\log \log n)/k) \cdot |\delta_G(S)|$ for all proper nonempty subsets $S$ of $V(G)$.
+\end{theorem}
+It turns out that most of the work was already done in \cite{AnariOveisGharan2015EffectiveResistance} and the goal of this writeup is to present the set of new ideas introduced by OpenAI's work (while introducing ideas from \cite{AnariOveisGharan2015EffectiveResistance} when necessary).
+\section{Preliminaries}
+\paragraph{Laplacian} Given an undirected graph $G$, for any edge $e = (u,v)$, let $b_e = \mathbf{1}_{u} - \mathbf{1}_v$. The Laplacian of $G$ is defined as $L_G=\sum_{e \in E(G)}b_eb_e^T$. For any proper nonempty subset $S \subset V(G)$, we have $\mathbf{1}_S^T L_G \mathbf{1}_S = |\delta_G(S)|$.
+\paragraph{Pseudoinverse} Let $X$ be a positive semidefinite matrix. Suppose $U\Sigma V^T$ is the singular value decomposition of $X$. Let $\Sigma^{\dagger}$ be defined as the matrix obtained by transposing $\Sigma$ and replacing each nonzero value with its inverse. The pseudoinverse of $X$, denoted as $X^{\dagger}$, is the matrix $V\Sigma^{\dagger}U^T$.
+\paragraph{Effective Resistance} Given an undirected graph $G$, the effective resistance of an edge $e = (u,v)$ is defined as $R(e) = b_e^TL_G^{\dagger}b_e$. There is an alternative interpretation of this quantity via electrical networks: it is the effective resistance between $u$ and $v$ when the entire graph is viewed as an electrical network with each edge representing a resistor with one unit of resistance. More generally, we define $R_X(e) = b_e^T X^{-1} b_e$ for a positive definite matrix $X$.
+\section{Naive Attempts}
+Our starting point is the Kadison-Singer problem. Marcus, Spielman, and Srivastava resolved this problem in their seminal work \cite{MSS13}. They showed the following result:
+\begin{theorem}[Kadison-Singer v1]\cite{MSS13}\label{thm:kadison-singer-v1}
+Let $\eps>0$ and $v_1,v_2,\dots,v_m \in \mC^d$ be independent random vectors with finite support. Suppose $$\sum_{i=1}^{m}\E{v_iv_i^*} = I_d,$$
+and $\E{||v_i||^2} \le \eps$ for all $i \in [m]$. Then,
+$$\P{\left|\left|\sum_{i=1}^{m}v_iv_i^*\right|\right| \le (1+\sqrt{\eps})^2} > 0.$$
+\end{theorem}
+The following corollary of \Cref{thm:kadison-singer-v1} is more convenient for our use case:
+\begin{theorem}[Kadison-Singer v2]\label{thm:kadison-singer-v2}
+Let $v_1,v_2,\dots,v_m \in \mC^d$ be deterministic vectors such that 
+$$\Sigma := \sum_{i=1}^{m}\E{v_iv_i^*} \preceq I_d,$$
+and $||v_i||^2 \le \eps$ for all $i \in [m]$. Then, there exists a subset $A \subseteq [m]$ such that
+$$\frac{1}{2}\Sigma - \rho I_d \preceq \sum_{i \in A}v_iv_i^* \preceq \frac{1}{2}\Sigma + \rho I_d.$$
+where $\rho = 2\sqrt{\eps}+\eps$.
+\end{theorem}
+In fact, \Cref{thm:kadison-singer-v2} immediately implies the strong thin tree conjecture for graphs where every edge has effective resistance $O(1/k)$. Hence, one naive attempt to prove the conjecture is to look at the subgraph of edges with low effective resistance and try to extract a thin tree from the subgraph. This approach might seem promising since the average effective resistance of all edges is $O(1/k)$. However, this is impossible, as demonstrated by the graph in \Cref{fig:all-low-resistance-counter}:
+\begin{lemma}\label{lem:all-low-resistance-counter}
+There exists a graph $G$ such that the set of edges with effective resistance less than $0.9$ is disconnected.
+\end{lemma}
+\begin{proof}
+The graph is depicted in \Cref{fig:all-low-resistance-counter} (when $k=3$). There are $k$ parallel copies of paths of length $L$ between vertex $a$ and $u_i$ for each $i \in [k]$ (and similarly $b$ and $v_j$ for each $j \in [k]$). There is a single edge $e_i$ connecting $u_i$ and $v_i$ for each $i \in [k]$. Note that the graph is $k$-edge-connected.
+
+The effective resistance of each edge $e_i$ is 
+$$\frac{1}{\frac{1}{1} + \frac{1}{2L/k + (2L/k + 1)/(k-1)}} = 1 - \frac{k-1}{2L+k}.$$
+As $L \rightarrow \infty$, this value goes to $1$. By choosing $L$ large enough, the set of low effective resistance edges cannot include any of the edges $e_1,e_2,\dots,e_k$. However, removing $e_1,e_2,\dots,e_k$ disconnects the graph.
+\end{proof}
+
+\definecolor{original}{HTML}{424A54}
+\definecolor{middle}{HTML}{176B91}
+
+\tikzset{
+  original edge/.style={draw=original,line width=.55pt},
+  middle edge/.style={draw=middle,line width=1.05pt},
+  vertex/.style={
+    circle,fill=original,inner sep=0pt,minimum size=3.7pt
+  },
+  hub/.style={vertex,minimum size=5pt},
+  arm label/.style={font=\small,text=original}
+}
+
+% Three parallel unit edges between two vertices.
+\newcommand{\bundle}[2]{%
+  \draw[original edge] (#1) -- (#2);
+  \draw[original edge] (#1) to[bend left=9] (#2);
+  \draw[original edge] (#1) to[bend right=9] (#2);
+}
+
+\begin{figure}[!h]\centering
+\begin{tikzpicture}[font=\normalsize]
+
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (12,0);
+
+  \foreach \i/\y in {1/1.8,2/0,3/-1.8}{
+    \coordinate (u\i) at (5,\y);
+    \coordinate (v\i) at (7,\y);
+    \coordinate (p\i) at (1.65,\y);
+    \coordinate (q\i) at (3.45,\y);
+    \coordinate (s\i) at (8.55,\y);
+    \coordinate (t\i) at (10.35,\y);
+
+    % First and last bundles of each length-L arm.
+    % Ellipses suppress the intervening bundles and vertices.
+    \bundle{a}{p\i}
+    \bundle{q\i}{u\i}
+    \bundle{v\i}{s\i}
+    \bundle{t\i}{b}
+
+    \node[text=original] at (2.55,\y) {$\cdots$};
+    \node[text=original] at (9.45,\y) {$\cdots$};
+
+    \node[arm label] at (2.55,{\y+.43}) {$L$ bundles};
+    \node[arm label] at (9.45,{\y+.43}) {$L$ bundles};
+
+    % A single unit edge in the middle of each branch.
+    \draw[middle edge] (u\i) -- (v\i)
+      node[midway,below=5pt,text=middle] {$e_{\i}$};
+  }
+
+  % Draw vertices after the edges.
+  \node[hub,label=left:$a$] at (a) {};
+  \node[hub,label=right:$b$] at (b) {};
+
+  \foreach \i in {1,2,3}{
+    \foreach \name in {p,q,s,t}{
+      \node[vertex] at (\name\i) {};
+    }
+
+    \node[hub] at (u\i) {};
+    \node[hub] at (v\i) {};
+
+    \node[anchor=south west,inner sep=0pt]
+      at ($(u\i)+(.10,.12)$) {$u_{\i}$};
+    \node[anchor=south east,inner sep=0pt]
+      at ($(v\i)+(-.10,.12)$) {$v_{\i}$};
+  }
+
+  %\node[font=\large] at (6,2.95)
+%{Original graph $G$ \quad ($k=r=3$)};
+
+  %\node[font=\small,text=original] at (6,-2.65)
+   % {Each arm has $L$ bundles of three parallel unit edges.};
+
+  %\node[font=\small,text=middle] at (6,-3.05)
+    %{Each blue edge $e_i$: one unit edge.};
+
+\end{tikzpicture}
+\caption{A graph showing that the set of low resistance edges can be disconnected.}
+  \label{fig:all-low-resistance-counter}
+\end{figure}
+
+To get around this issue, \cite{AnariOveisGharan2015EffectiveResistance} proposed the idea of adding shortcut edges to the graph. The rough idea is that we can add extra edges to the graph to reduce the effective resistance of all edges to $O(1/k)$ and the size of each cut does not blow up by more than a constant factor, then we can prove the strong thin tree conjecture by a standard application of Kadison-Singer. 
+
+Concretely, we call a positive definite matrix $X$ a shortcut matrix of $G$ if the following holds:
+\begin{itemize}
+\item $X \succeq L_G$,
+\item $R_X(e) \le O(1/k)$ for all $e \in E(G)$, and
+\item $\mathbf{1}_S^T X \mathbf{1}_S \le 3|\delta_G(S)|$ for all proper subsets $S$ of $V(G)$.
+\end{itemize}
+For example, consider the modified graph in \Cref{fig:graph-with-shortcuts}. We add $k$ parallel copies of orange edges between $a$ and $u_i$ (and also $b$ and $v_j$). Call the subgraph of new edges $D$. It turns out that the effective resistance of all edges in $G+D$ is $O(1/k)$ and the size of every cut increased by a factor of at most $2$. Hence, if we let $X = L_G+L_D+\delta I$ for some small $\delta>0$, then $X$ is a shortcut matrix of $G$.
+\definecolor{shortcut}{HTML}{D05A21}
+\tikzset{
+  original edge/.style={draw=original,line width=.55pt},
+  middle edge/.style={draw=middle,line width=1.05pt},
+  shortcut edge/.style={draw=shortcut,line width=1.1pt},
+  vertex/.style={
+    circle,fill=original,inner sep=0pt,minimum size=3.7pt
+  },
+  hub/.style={vertex,minimum size=5pt},
+  arm label/.style={font=\small,text=original},
+  weight/.style={
+    font=\small,text=shortcut,fill=white,inner sep=1.8pt
+  }
+}
+
+\begin{figure}\centering
+\begin{tikzpicture}[font=\normalsize]
+
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (12,0);
+
+  \foreach \i/\y in {1/1.8,2/0,3/-1.8}{
+    \coordinate (u\i) at (5,\y);
+    \coordinate (v\i) at (7,\y);
+    \coordinate (p\i) at (1.65,\y);
+    \coordinate (q\i) at (3.45,\y);
+    \coordinate (s\i) at (8.55,\y);
+    \coordinate (t\i) at (10.35,\y);
+
+    % First and last bundles of each length-L arm.
+    % Ellipses suppress intervening bundles and vertices.
+    \bundle{a}{p\i}
+    \bundle{q\i}{u\i}
+    \bundle{v\i}{s\i}
+    \bundle{t\i}{b}
+
+    \node[text=original] at (2.55,\y) {$\cdots$};
+    \node[text=original] at (9.45,\y) {$\cdots$};
+
+    \node[arm label] at (2.55,{\y+.43}) {$L$ bundles};
+    \node[arm label] at (9.45,{\y+.43}) {$L$ bundles};
+
+    % A single unit edge in the middle of each branch.
+    \draw[middle edge] (u\i) -- (v\i)
+      node[midway,below=5pt,text=middle] {$e_{\i}$};
+  }
+
+  % Each shortcut consists of THREE parallel orange unit edges.
+  % Shift both control points vertically, keeping endpoints fixed.
+  \foreach \dy in {-0.14,0,0.14}{
+    % Top branch.
+    \draw[shortcut edge] (a)
+      .. controls (0,{3.35+\dy})
+              and (4.15,{3.35+\dy}) .. (u1);
+
+    \draw[shortcut edge] (v1)
+      .. controls (7.85,{3.35+\dy})
+              and (12,{3.35+\dy}) .. (b);
+
+    % Middle branch.
+    \draw[shortcut edge] (a)
+      .. controls (1.30,{-.85+\dy})
+              and (4.0,{-.85+\dy}) .. (u2);
+
+    \draw[shortcut edge] (v2)
+      .. controls (8.0,{-.85+\dy})
+              and (10.70,{-.85+\dy}) .. (b);
+
+    % Bottom branch.
+    \draw[shortcut edge] (a)
+      .. controls (0,{-3.35+\dy})
+              and (4.15,{-3.35+\dy}) .. (u3);
+
+    \draw[shortcut edge] (v3)
+      .. controls (7.85,{-3.35+\dy})
+              and (12,{-3.35+\dy}) .. (b);
+  }
+
+  % Draw vertices last, so all incident edges meet the same dot.
+  \node[hub,label=left:$a$] at (a) {};
+  \node[hub,label=right:$b$] at (b) {};
+
+  \foreach \i in {1,2,3}{
+    \foreach \name in {p,q,s,t}{
+      \node[vertex] at (\name\i) {};
+    }
+
+    \node[hub] at (u\i) {};
+    \node[hub] at (v\i) {};
+
+    \node[anchor=south west,inner sep=0pt]
+      at ($(u\i)+(.10,.12)$) {$u_{\i}$};
+
+    \node[anchor=south east,inner sep=0pt]
+      at ($(v\i)+(-.10,.12)$) {$v_{\i}$};
+  }
+  
+
+\end{tikzpicture}\caption{Graph with shortcuts to reduce effective resistance of $e_i$s to $O(1/k)$}\label{fig:graph-with-shortcuts}
+\end{figure}
+
+If every $k$-edge-connected graph $G$ has a shortcut matrix, then we can prove the thin tree conjecture using \Cref{thm:kadison-singer-v2}. We prove the following splitting lemma.
+\begin{lemma}\label{lem:graph-splitting-shortcut-matrix}
+Suppose $X$ is a shortcut matrix of a $k$-edge-connected graph $G$. Then, there exists a subgraph $A$ of $G$ such that $A$ is $(1/2-O(k^{-1/2}))k$-edge-connected and $|\delta_A(S)| \le (1/2 + O(k^{-1/2}))|\delta_G(S)|$ for all proper subsets $S$ of $V(G)$.
+\end{lemma}
+\begin{proof}
+Let $v_e = X^{-1/2}b_e$ for $e \in E(G)$. Then, 
+$$\sum_{e \in E(G)}v_ev_e^{T} = X^{-1/2}L_GX^{-1/2} \preceq X^{-1/2}XX^{-1/2}=I.$$
+Furthermore, we have
+$$||v_e||^2 = b_e^TX^{-1}b_e = R_X(e) \le O(1/k).$$
+By \Cref{thm:kadison-singer-v2}, there is a subgraph $A$ such that
+$$\frac{1}{2}X^{-1/2}L_GX^{-1/2} - O(k^{-1/2})I \preceq X^{-1/2}L_AX^{-1/2} \preceq \frac{1}{2}X^{-1/2}L_GX^{-1/2} + O(k^{-1/2})I.$$
+Left-multiplying and right-multiplying by $X^{1/2}$, we have
+$$\frac{1}{2}L_G - O(k^{-1/2})X \preceq L_A \preceq \frac{1}{2}L_G + O(k^{-1/2})X.$$
+Hence, for any nonempty subset $S$ of $V(G)$ and $\mathbf{1}_S^T X \mathbf{1}_S \le 3|\delta_G(S)|$, we have
+$$\left(\frac{1}{2}-O(k^{-1/2})\right)\mathbf{1}_S^T L_G \mathbf{1}_S \le \mathbf{1}_S^T L_A \mathbf{1}_S\le \left(\frac{1}{2}+O(k^{-1/2})\right)\mathbf{1}_S^T L_G \mathbf{1}_S.$$
+In other words, every cut in $A$ has approximately half the edges in the corresponding cut in $G$ with multiplicative error $O(k^{-1/2})$. Since $G$ is $k$-edge-connected, this proves the lemma.
+\end{proof}
+To complete the proof of the strong thin tree conjecture, it is sufficient to repeatedly use \Cref{lem:graph-splitting-shortcut-matrix} $\Theta(\log k)$ times until we reach a connected subgraph that has $O(1/k)$ fraction of edges across every cut of $G$.
+
+Unfortunately, it is not true that every graph $G$ has a shortcut matrix $X$:
+\begin{lemma}
+There exists a $k$-edge-connected graph $G$ such that for any positive definite matrix $X$ satisfying $\mathbf{1}_S^{T}X\mathbf{1}_S \le 3|\delta_G(S)|$ for all proper subsets $S$ of $V(G)$, we have $R_X(e) \ge 0.1$ for some $e \in E(G)$.
+\end{lemma}
+\begin{proof}
+Let $G$ be a graph on $2^h+1$ vertices numbered from $0$ to $2^h$ where the edges are:
+\begin{itemize}
+\item $r$ parallel copies of $(i,i+1)$ for all $0 \le i < 2^h$, and
+\item $(2^j l, 2^j (l+1))$ for all $1 \le j \le h$ and $0 \le l < 2^{h-j}$.
+\end{itemize}
+Suppose to the contrary that there is a positive definite matrix $X$ such that $\mathbf{1}_S^{T}X\mathbf{1}_S \le 3|\delta_G(S)|$ for all proper subsets $S$ of $V(G)$ and $R_X(e) \ge 0.1 =: \eps$ for some $e \in E(G)$. Let $p_i$ be the indicator vector of the cut $\{0,1,\dots,i\}$, i.e. $p_i(j) = 1$ if $j \le i$ and $0$ otherwise. For a vector $v$, define its energy with respect to $X$ as $E_X(v) = v^TXv$. The cut inequality implies that $E_X(p_i) \le 3(r+h)$ for all $0 \le i < 2^h$. Hence,
+\begin{equation}\label{ineq:energy-upper-bound}
+\frac{1}{2^h}\sum_{i=0}^{2^h-1}E_X(p_i) \le 3(r+h).
+\end{equation}
+Next, we lower bound this quantity. Firstly, we claim that if $e = (u,v) \in E(G)$ and $f \in \R^{V(G)}$ is a vector such that $|f(u)-f(v)|=1$, then $E_X(f) \ge \eps^{-1}$. Indeed, by Cauchy-Schwarz, we have
+\begin{align*}
+\eps E_X(f) &\ge (b_e^T X^{-1} b_e)(f^T X f)
+\\&\ge ((X^{-1/2}b_e)^T(X^{1/2}f))^2
+\\&= (b_e^T X^{-1} f)^2
+\\&= (f(u)-f(v))^2
+\\&= 1.
+\end{align*}
+Consider a dyadic interval $I = \{l,l+1,\dots,l+2^j-1\}$ (where $l$ is a multiple of $2^j$ and $j \ge 1$) and its two equal halves $I_L = \{l,l+1,\dots,l+2^{j-1}-1\}$ and $I_R = \{l+2^{j-1},l+2^{j-1}+1,\dots,l+2^j-1\}$. Let 
+$$s_L = \frac{1}{2^{j-1}}\sum_{i=l}^{l+2^{j-1}-1}p_i, \qquad s_R = \frac{1}{2^{j-1}}\sum_{i=l+2^{j-1}}^{l+2^{j}-1}p_i, \qquad s_I = \frac{s_L+s_R}{2}.$$
+Let $d_I = s_R - s_L$. Note that $d_I(l+2^{j-1})=1$ and $d_I(l)=0$. Since $(l,l+2^{j-1}) \in E(G)$, by our claim, we have 
+$$E_X(s_R-s_L) = E_X(d_I) \ge \eps^{-1}.$$
+For any two vectors $u,v$, we have $2(E_X(u)+E_X(v)) = E_X(u+v)+E_X(u-v)$. Applying this to $u=s_R$ and $v=s_L$, we have
+\begin{equation}\label{ineq:level-energy-increases}
+\frac{E_X(s_L)+E_X(s_R)}{2} - E_X(s_I) = \frac{1}{4}E_X(s_R-s_L) \ge \frac{1}{4\eps}.
+\end{equation}
+Define the energy at level $j$ to be the average of $E_X(s_I)$ over all dyadic intervals $I$ of length $2^j$. \Cref{ineq:level-energy-increases} shows that
+$$\text{energy at level }j-1 \ge \text{energy at level } j + \frac{1}{4\eps}.$$
+Since energy is always nonnegative, the energy at level $0$ is at least $\frac{h}{4\eps}$. Thus,
+\begin{equation}\label{ineq:energy-lower-bound}
+\frac{1}{2^h}\sum_{i=0}^{2^h-1}E_X(p_i) \ge \frac{h}{4\eps}.
+\end{equation}
+Combining \Cref{ineq:energy-upper-bound} and \Cref{ineq:energy-lower-bound} gives $3(r+h) \ge \frac{h}{4\eps}$, which implies $\eps \ge \frac{h}{12(r+h)}$. Taking $r=k$ and $h \rightarrow \infty$ gives a contradiction.
+\definecolor{backbone}{HTML}{424A54}
+\definecolor{chord}{HTML}{176B91}
+
+\tikzset{
+  backbone edge/.style={
+    draw=backbone,
+    line width=.55pt
+  },
+  dyadic edge/.style={
+    draw=chord,
+    line width=.85pt
+  },
+  vertex/.style={
+    circle,
+    fill=backbone,
+    inner sep=0pt,
+    minimum size=4.5pt
+  },
+  span label/.style={
+    font=\small,
+    text=chord,
+    below=3pt
+  }
+}
+
+\begin{figure}\centering
+\begin{tikzpicture}[font=\normalsize]
+
+  % h = 3, so the vertices are 0,...,8.
+  % Consecutive vertices are spaced 1.25 cm apart.
+  \foreach \i in {0,...,8}{
+    \coordinate (v\i) at ({1.25*\i},0);
+  }
+
+  % Dyadic chord of length 8: 0--8.
+  \draw[dyadic edge] (v0)
+    arc[start angle=180,end angle=0,radius=5cm]
+    node[midway,span label] {};
+
+  % Dyadic chords of length 4: 0--4 and 4--8.
+  \foreach \i in {0,4}{
+    \draw[dyadic edge] (v\i)
+      arc[start angle=180,end angle=0,radius=2.5cm]
+      node[midway,span label]{} ;
+  }
+
+  % Dyadic chords of length 2:
+  % 0--2, 2--4, 4--6, and 6--8.
+  \foreach \i in {0,2,4,6}{
+    \draw[dyadic edge] (v\i)
+      arc[start angle=180,end angle=0,radius=1.25cm]
+      node[midway,span label] {};
+  }
+
+  % r = 3 parallel unit edges on each backbone link.
+  \foreach \i in {0,...,7}{
+    \pgfmathtruncatemacro{\j}{\i+1}
+
+    \draw[backbone edge] (v\i) -- (v\j);
+    \draw[backbone edge] (v\i)
+      to[bend left=16] (v\j);
+    \draw[backbone edge] (v\i)
+      to[bend right=16] (v\j);
+  }
+
+  % Draw vertices last, so incident edges meet the same dot.
+  \foreach \i in {0,...,8}{
+    \node[
+      vertex,
+      label={[label distance=3pt]below:$\i$}
+    ] at (v\i) {};
+  }
+
+\end{tikzpicture}\caption{The counterexample graph when $h=r=3$.}\label{fig:dyadic-graph}
+\end{figure}
+\end{proof}
+
+\section{Outline of the Actual Proof}
+We now discuss what is actually required to prove the strong thin tree conjecture. The requirement that the shortcut matrix should reduce the effective resistance of every edge is too strong. Instead, we weaken the requirement by saying that we only need the subgraph of low effective resistance edges to be well-connected. The following statement is the main new contribution in OpenAI's proof:
+\begin{restatable}{lemma}{shortcutmatrix}\label{lem:shortcut-matrix-exist}
+Let $G$ be a graph with $r$ edge-disjoint spanning trees. There exists a positive definite matrix $X$ and a subgraph $H \subseteq G$ containing $(1-O(r^{-1/16}))r$ edge-disjoint spanning trees such that
+\begin{itemize}
+\item $X \succeq L_G$,
+\item $R_X(e) \le O(r^{-1/2})$ for all $e \in E(H)$, and
+\item $\mathbf{1}_S^T X \mathbf{1}_S \le 3|\delta_G(S)|$ for all proper subsets $S$ of $V(G)$.
+\end{itemize}
+\end{restatable}
+The proof of \Cref{lem:shortcut-matrix-exist} builds on the techniques introduced in the previous work by Anari and Oveis Gharan~\cite{AnariOveisGharan2015EffectiveResistance} where they proved the following similar lemma:
+\begin{lemma}[Theorem 1.6 of \cite{AnariOveisGharan2015EffectiveResistance}]\label{lem:shortcut-matrix-old}
+Let $G$ be a $k$-edge-connected graph where $k \ge 7\log n$. There exists a positive definite matrix $X$ and a subgraph $H \subseteq G$ that is $\Omega(k)$-edge-connected such that
+\begin{itemize}
+\item $R_X(e) \le \tilde{O}(1/k)$ for all $e \in E(H)$, and
+\item $\mathbf{1}_S^T X \mathbf{1}_S \le |\delta_G(S)|$ for all proper subsets $S$ of $V(G)$.
+\end{itemize}
+\end{lemma}
+The proof of \Cref{lem:shortcut-matrix-exist} is quite complicated so we defer the discussion of its proof to the end of this writeup. For now, assume that \Cref{lem:shortcut-matrix-old} is true.
+
+Combining \Cref{lem:shortcut-matrix-exist} with the following lemma from \cite{AnariOveisGharan2014StronglyRayleigh} immediately proves a weaker version of the strong thin tree conjecture. 
+\begin{lemma}[Corollary 1.10 of \cite{AnariOveisGharan2014StronglyRayleigh}]\label{lem:shortcut-matrix-implies-thin-tree}
+Let $G$ be a graph and $H$ be a subgraph of $G$ that is $r$-edge-connected. Let $X$ be a positive definite matrix such that $R_x(e) \le \eps$ for all $e \in E(H)$. Then, $H$ has a spanning tree $T$ such that
+$$L_T \preceq O(\eps + 1/r)(X+L_G).$$
+\end{lemma}
+Note that combining \Cref{lem:shortcut-matrix-exist} and \Cref{lem:shortcut-matrix-implies-thin-tree} immediately gives the thin tree conjecture with $O(1/k)$ replaced with the weaker $O(1/\sqrt{k})$.
+
+To obtain the strong thin tree conjecture, we need a more refined process in extracting the thin tree from the subgraph of low effective resistance edges. The main claim is the following:
+\begin{lemma}\label{lem:main-iteration-step}
+Let $G$ be a graph containing $r$ edge-disjoint spanning trees. Then, there exists a subgraph $H$ containing $(1/2-O(r^{-1/16}))r$ edge-disjoint spanning trees such that $|\delta_H(S)| \le (1/2+O(r^{-1/4}))|\delta_G(S)|$ for all proper subsets $S$ of $V(G)$.
+\end{lemma}
+Once we prove \Cref{lem:main-iteration-step}, we can start with $G$ (which has $k/2$ edge-disjoint spanning trees by Nash-Williams) and recursively apply \Cref{lem:main-iteration-step} until we find a $O(1/k)$-thin spanning tree.
+
+To prove \Cref{lem:main-iteration-step}, we want to use a similar approach to \Cref{lem:graph-splitting-shortcut-matrix}. The problem is that we cannot guarantee the lower bound on the connectivity of the extracted subgraph when we try to use the same proof directly. To make this sort of guarantee, we need to use an alternative vector representation of the edges that has some nice properties:
+\begin{restatable}{lemma}{isotropicvector}\label{lem:isotropic-vector-representation}
+Let $G$ be the union of $r$ edge-disjoint spanning trees. For any $\rho>0$, there exist vectors $z_1,z_2,\dots,z_m \in \mathbb{R}^{n-1}$ such that 
+$$\sum_{i \in [m]}z_iz_i^T = I_{n-1}, \qquad ||z_e||^2 \le \frac{1+\rho}{r}\qquad \forall e \in E(G).$$
+Moreover, $z_e = \lambda_e M b_e$ for some invertible matrix $M$ and positive constants $\lambda_e$.      
+\end{restatable}
+\begin{restatable}{lemma}{projectedtrace}\label{lem:projected-trace}
+Let $z_1,z_2,\dots,z_m$ be the vectors in \Cref{lem:isotropic-vector-representation}. Suppose $A \subseteq E(G)$ and $c>0$ satisfy
+$$\sum_{e \in A}z_ez_e^T \succeq cI_{n-1}.$$
+Then, $A$ contains at least $\lfloor cr/(1+\rho) \rfloor$ edge-disjoint spanning trees.
+\end{restatable}
+In \Cref{subsec:finishing-the-proof}, we prove \Cref{lem:main-iteration-step} assuming the other lemmas stated above are true. In \Cref{subsec:isotropic-representation}, we prove \Cref{lem:isotropic-vector-representation} and \Cref{lem:projected-trace} which shows that there is an isotropic vector representation of the edges that preserves tree packing. In \Cref{subsec:shortcut-matrix}, we discuss some of the ideas involved in the proof of \Cref{lem:shortcut-matrix-exist}.
+\subsection{Finishing the proof of \Cref{lem:main-iteration-step}}\label{subsec:finishing-the-proof}
+We use the following variant of Kadison-Singer:
+\begin{lemma}[Kadison-Singer v3]\label{lem:kadison-singer-v3}
+Let $w_1,w_2,\dots,w_m \in \R^d$ and $\Sigma := \sum_{i=1}^{m}w_iw_i^T \preceq 2I_d$. Suppose $||w_i||^2 \le \eps$ for all $i \in [m]$. Then, there exists a subset $A \subseteq [m]$ such that
+$$\frac{1}{2}\Sigma - \tau I_d \preceq \sum_{i \in A}w_iw_i^T \preceq \frac{1}{2}\Sigma + \tau I_d,$$
+where $\tau = 2\sqrt{\eps}+\eps$.
+\end{lemma}
+\begin{proof}[Proof of \Cref{lem:main-iteration-step}]
+Let $X$ be the matrix obtained from \Cref{lem:shortcut-matrix-exist} and $H$ be the union of $(1-O(r^{-1/16}))r$ edge-disjoint spanning trees of low resistance edges. Let $\{z_e\}_{e \in E(H)}$ be the set of vectors obtained from \Cref{lem:isotropic-vector-representation}. Let $v_e = X^{-1/2}b_e$ and $w_e = \begin{pmatrix}v_e \\ z_e\end{pmatrix}$. We claim that the set of vectors $\{w_e\}$ satisfies the conditions of \Cref{lem:kadison-singer-v3}. 
+
+Firstly, note that
+$$\Sigma = \sum_{e \in E(H)}w_iw_i^T = \begin{pmatrix}X^{-1/2}L_HX^{-1/2} & \sum_{e \in E(H)}v_ez_e^T \\ \sum_{e \in E(H)}z_ev_e^T & I_{n-1}\end{pmatrix}$$
+For any $\begin{pmatrix}x\\y\end{pmatrix} \in \R^{2(n-1)}$ with $x,y \in \R^{n-1}$, we have
+\begin{align*}
+\begin{pmatrix}x\\y\end{pmatrix}^T\Sigma\begin{pmatrix}x\\y\end{pmatrix} &= \sum_{e \in E(H)}(\langle x, v_e \rangle + \langle y, z_e \rangle)^2
+\\&\le 2\left(\sum_{e \in E(H)}\langle x,v_e\rangle^2 + \sum_{e \in E}\langle y,z_e\rangle^2\right)
+\\&= 2[x^TX^{-1/2}L_H X^{-1/2}x+y^Ty]
+\\&\le 2[x^TX^{-1/2}XX^{-1/2}x+y^Ty]
+\\&= 2(||x||^2+||y||^2).
+\end{align*}
+Hence, $\Sigma \preceq 2I$.
+Next,
+$$||w_i||^2 = ||v_e||^2+||z_e||^2 \le R_X(e)+\frac{1+o(1)}{r} \le O(r^{-1/2}).$$
+Thus, we can apply \Cref{lem:kadison-singer-v3} to get a subset of edges $A \subseteq E(H)$ such that
+\begin{equation}\label{eqn:concatenation-of-two}
+\frac{1}{2}\Sigma - O(r^{-1/4})I \preceq \sum_{i \in A}w_iw_i^T \preceq \frac{1}{2}\Sigma + O(r^{-1/4})I.
+\end{equation}
+Comparing the top left block of \Cref{eqn:concatenation-of-two} and left-multiplying and right-multiplying by $X^{1/2}$ gives 
+$$L_A \preceq \frac{1}{2}L_H + O(r^{-1/4})X.$$
+Using $1_S^TX1_S \le 3|\delta_G(S)|$, we get that $$|\delta_A(S)| \le \frac{1}{2}|\delta_H(S)| + O(r^{-1/4})|\delta_G(S)| = \left(\frac{1}{2}+O(r^{-1/4})\right)|\delta_G(S)|$$
+for all nonempty proper subsets $S \subseteq V(G)$.
+Comparing the bottom-right block of \Cref{eqn:concatenation-of-two} gives
+$$\sum_{e \in A}z_ez_e^T \succeq \left(\frac{1}{2} - O(r^{-1/4})\right)I.$$
+By \Cref{lem:projected-trace}, $A$ contains at least $(\frac{1}{2} - O(r^{-1/16}))r$ edge-disjoint spanning trees.
+\end{proof}
+\subsection{Isotropic tree-packing representation}\label{subsec:isotropic-representation}
+In this section, we prove \Cref{lem:isotropic-vector-representation} and \Cref{lem:projected-trace}. Actually, \Cref{lem:isotropic-vector-representation} was implicitly proven in the proof of Theorem 1.4 in \cite{AnariOveisGharan2014StronglyRayleigh}, but here we present OpenAI's proof which is self-contained.
+
+\isotropicvector*
+
+\begin{proof}
+Let $z_e = e^{\theta_e/2}Mb_e$ for some $\theta_e \in \R$. Then, 
+$$I_{n-1} = \sum_{e \in E(G)}e^{\theta_e}Mb_eb_e^TM^T = M\left(\sum_{e \in E(G)}e^{\theta_e}b_eb_e^T\right)M^T.$$
+Let $N(\theta) = \sum_{e \in E(G)}e^{\theta_e}b_eb_e^T$. Choosing $M = N^{-1/2}$ automatically makes the set of vectors $\{z_e\}$ isotropic. Hence, it is sufficient to show that there exists a choice of $\{\theta_e\}$ such that $||z_e||^2 \le \frac{1+\rho}{r}$ for all $e \in E(G)$. 
+
+Note that 
+\begin{align*}
+||z_e||^2 &= e^{\theta_e}b_e^T N(\theta)^{-1} b_e
+\\&= \text{tr}(N(\theta)^{-1}\partial_{\theta_e} N(\theta))
+\\&= \frac{\partial_{\theta_e}\det(N(\theta))}{\det(N(\theta))}\text{ (by Jacobi's Formula)}
+\\&= \partial_{\theta_e}(\log(\det(N(\theta)))).
+\end{align*}
+In the ideal world, we can set $\partial_{\theta_e}(\log(\det(N(\theta)))) = 0$ for all $e$ by finding some local extrema of the function $\log(\det(N(\theta)))$. Unfortunately, this function is unbounded (in both the +ve and -ve direction), so it is unclear whether such an extrema exists.
+
+We prove a lower bound for this function. Note that 
+$$N(\theta) = \begin{pmatrix}e^{\theta_1/2}b_1 & e^{\theta_2/2}b_2 & \dots & e^{\theta_m/2}b_m\end{pmatrix}\begin{pmatrix}e^{\theta_1/2}b_1 & e^{\theta_2/2}b_2 & \dots & e^{\theta_m/2}b_m\end{pmatrix}^T.$$
+Let $T_1,T_2,\dots,T_r$ be the edge-disjoint spanning trees of $G$. Let $\Delta_i$ be the determinant of the matrix
+$$\begin{pmatrix}e^{\theta_{i_1}/2}b_{i_1} & e^{\theta_{i_2}/2}b_{i_2} & \dots & e^{\theta_{i_{n-1}}/2}b_{i_{n-1}}\end{pmatrix}\begin{pmatrix}e^{\theta_{i_1}/2}b_{i_1} & e^{\theta_{i_2}/2}b_{i_2} & \dots & e^{\theta_{i_{n-1}}/2}b_{i_{n-1}}\end{pmatrix}^T,$$
+where $e_{i_1},e_{i_2},\dots,e_{i_{n-1}}$ are the edges of $T_i$. We have
+\begin{align*}
+\det(N(\theta)) &\ge \sum_{i=1}^{r}\Delta_i \exp\left(\sum_{e \in E(T_i)}\theta_e\right)\text{ (by Cauchy-Binet Formula)}
+\\&\ge r\left(\prod_{j=1}^{r}\Delta_j\right)^{1/r}\exp\left(\frac{1}{r}\sum_{e \in E(G)}\theta_e\right)\text{ (by AM-GM)}.
+\end{align*}
+Hence, 
+$$\log(\det(N(\theta))) \ge \log(r) + \frac{1}{r}\sum_{i=1}^{r}\log(\Delta_i) + \frac{1}{r}\sum_{e \in E(G)}\theta_e.$$
+Let $h(\theta):=\log(\det(N(\theta))) - \frac{1}{r}\sum_{e \in E(G)}\theta_e$. Then, 
+$$h(\theta) \ge \log(r)+\frac{1}{r}\sum_{i=1}^{r}\log(\Delta_i) =: C.$$
+Hence, $h(\theta)$ is bounded below by a value independent of $\theta$. Let $g(\theta):=h(\theta)+\delta ||\theta||^2$ for some $\delta>0$. Since $h$ is lower bounded by an absolute constant, $g(\theta) \rightarrow \infty$ as $||\theta|| \rightarrow \infty$. Since $g(0)=h(0)$ and $h(\theta) \ge C$, we know that if $g(\theta') \le g(0)$, then $\delta ||\theta'||^2 \le h(0)-C \Rightarrow ||\theta'||^2 \le \frac{h(0)-C}{\delta}$. By the extreme value theorem, $g$ attains its infimum at some point $\theta^*$ in the closed ball $||\theta|| \le \sqrt{\frac{h(0)-C}{\delta}}$. Hence, $\nabla g \mid_{\theta = \theta^*} = 0$.
+Thus, choosing $\theta = \theta^*$, we obtain
+$$\nabla(\log(\det(N(\theta))))\mid_{\theta = \theta^*} - \frac{1}{r}\mathbf{1} + 2\delta \theta^* \Rightarrow ||z_e||^2 = \frac{1}{r}-2\delta \theta_e^* \le \frac{1}{r}+2\sqrt{\delta(h(0)-C)}.$$
+Taking $\delta \rightarrow 0$ gives the desired conclusion.
+\end{proof}
+
+\projectedtrace*
+
+\begin{proof}
+Fix any partition $\mathcal{P}$ of $V(G)$ with $|\mathcal{P}| = p$. We show that $|E_{A}(\mathcal{P})| \ge \frac{cr}{1+\rho}(p-1)$ where $E_{A}(\mathcal{P})$ is the set of edges in $A$ that cross the partition $\mathcal{P}$.
+
+Let $\Pi$ be the space of $z_e$ indexed by all edges of $G$ whose endpoints lie in one part of $\mathcal{P}$. Since $z_e = \lambda_e Mb_e$ where $M$ is invertible, the dimension of any subset of $z_e$s is the same as the dimension of the corresponding $b_e$s. Hence, $\dim(\Pi) \le n-p$. Thus, the orthogonal complement $\Pi^{\perp}$ has dimension $p-1$. 
+
+Let $v_1,v_2,\dots,v_{p-1}$ be an orthonormal basis of $\Pi^{\perp}$. On one hand, we have
+\begin{equation}\label{ineq:projected-trace-lb}
+\sum_{i=1}^{p-1}\left(\sum_{e \in E_{A}(\mathcal{P})}\langle v_i,z_e\rangle ^2\right) = \sum_{i=1}^{p-1}\left(\sum_{e \in A}\langle v_i,z_e\rangle ^2\right) \ge (p-1)c,
+\end{equation}
+where the equality holds since $z_e$ is orthogonal to $\Pi$ if $e \not\in E_A(\mathcal{P})$, and the inequality follows from $\sum_{e \in A}z_ez_e^T \succeq cI_{n-1}$.
+On the other hand, we have
+\begin{equation}\label{ineq:projected-trace-ub}
+\sum_{e \in E_A(\mathcal{P})}\left(\sum_{i=1}^{p-1}\langle v_i,z_e\rangle^2\right) \le \sum_{e \in E_A(\mathcal{P})}||z_e||^2 \le \frac{1+\rho}{r}|E_{A}(\mathcal{P})|,
+\end{equation}
+where the first inequality follows from Pythagorean Theorem and the second inequality follows from the uniform upper bound on $||z_e||^2$. Combining \Cref{ineq:projected-trace-lb} and \Cref{ineq:projected-trace-ub} finishes the proof.
+\end{proof}
+\subsection{Constructing a shortcut matrix}\label{subsec:shortcut-matrix}
+The remaining step is the hard part which is constructing a shortcut matrix that satisfies the properties in \Cref{lem:shortcut-matrix-exist}. We informally discuss their approach here. For ease of reference, here is the statement we want to prove:
+\shortcutmatrix*
+Let
+$$\mathcal{K}:=\{X: X=X^T, X \succeq L_G+n^{-1}I, \mathbf{1}_S^TX\mathbf{1}_S \le 3|\delta_G(S)|\text{ for all }\emptyset \neq S \subset V(G)\}$$
+be the set of all matrices satisfying the desired properties except the effective resistance bound. Our goal is to choose a matrix $X$ from $\mathcal{K}$ such that the set of edges such that $R_X(e) \le O(r^{-1/2}) =: \eps$ contains $q := (1-O(r^{-1/16}))r$ edge-disjoint spanning trees.
+
+Suppose we started with some arbitrary $X \in \mathcal{K}$. Given $s \in \R$, consider the subgraph $G_X(s)$ consisting of edges $e \in E(G)$ such that $R_X(e) \le s$. Partition the vertices into maximal groups such that each group contains $q$ edge-disjoint spanning trees and call this partition $\mathcal{P}_X(s)$. Let the set of edges of $G$ crossing different parts of $\mathcal{P}_X(s)$ be $B_X(s)$. As $s$ increases from $0$ to $\infty$, the partition starts as a set of $n$ singletons, different parts start merging together until everything is merged into a single part. 
+
+A key ingredient in the proof is the following lemma:
+\begin{lemma}\label{lem:augmenting-shortcut}
+For every $X \in \mathcal{K}$, there exists $Y \in \mathcal{K}$ such that for all $s>0$, 
+$$|\{e \in B_X(s): R_Y(e) > r^{-1/2}\}| \le O(r^{-1/4})|B_X(s)|.$$
+\end{lemma}
+Informally, there exists a single matrix $Y \in \mathcal{K}$ such that for any fixed partition $P_X(s)$, the fraction of edges crossing it with low effective resistance with respect to $Y$ is $o(1)$. We present a very informal proof sketch of \Cref{lem:augmenting-shortcut}.
+\begin{proof}[Proof Sketch of \Cref{lem:augmenting-shortcut}]
+Consider the set of all partitions as $s$ goes from $0$ to $\infty$ and choose a set of representative partitions $\{\mathcal{P}_X(s_1),\mathcal{P}_X(s_2),\dots,\mathcal{P}_X(s_l)\}$ such that every partition $\mathcal{P}_X(s)$ has a refinement $\mathcal{P}_X(s_i)$ in the representative set such that $2|B_X(s)| \ge |B_X(s_i)|$. Note that it is sufficient to prove the lemma for all $s \in \{s_1,s_2,\dots,s_l\}$. One can use a version of Theorem 3.5 of \cite{AnariOveisGharan2015EffectiveResistance} (which is the main heavy machinery we did not explain here) and an averaging argument to show that this holds.
+\end{proof}
+Given \Cref{lem:augmenting-shortcut}, the remaining step is a real analysis style argument. Note that if $Y=X$ in \Cref{lem:augmenting-shortcut}, then we are done. Indeed, let $H$ be the subgraph of all edges $e$ such that $R_X(e) \le r^{-1/2}$. If $\mathcal{P}_X(r^{-1/2})$ has $p>1$ parts, then since $G$ contains $r$ edge-disjoint spanning trees, we have $|B_X(r^{-1/2})| \ge r(p-1)$. However, $H$ has at least $(1-O(r^{-1/4}))r(p-1) > q(p-1)$ edges in $B_X(s)$, which contradicts the maximality of the partition $\mathcal{P}_X(r^{-1/2})$.
+
+In general, \Cref{lem:augmenting-shortcut} gives us a map $f: \mathcal{K} \rightarrow \mathcal{K}$. We just showed that if this map has a fixed point, then we are done. One can show that the set $\mathcal{K}$ is compact. If we can show that $f$ is continuous, then we can apply Brouwer's fixed-point theorem to $f$ and finish the proof. However, the map in \Cref{lem:augmenting-shortcut} is not necessarily continuous. The last idea of OpenAI's proof is to smoothen $f$ by covering $\mathcal{K}$ with finitely many small balls, apply \Cref{lem:augmenting-shortcut} to the center of each small ball, and for any input $X \in \mathcal{K}$, define $f(X)$ as the weighted average of the $f$ values of its nearest centers. The limiting argument in the OpenAI paper can be omitted by choosing a sufficiently small radius $1/p$ carefully. 
+
+
+%Hence, for any positive integer $p$, we can cover $\mathcal{K}$ with finitely many open balls with radius $1/p$. 
+\printbibliography
+\end{document}

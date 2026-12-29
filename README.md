@@ -12,6 +12,7 @@ To keep things orderly, please adhere to the following file structure when makin
 #### human-generated
 
 Keep any human-generated content in this folder. Each document should be contained in a folder with TeX, any related Lean or source code, and a README.md describing its contributors and purpose. Append a short description of the folder here.
+* zs-sketch: an attempt at summarizing the flow of OpenAI's proof.
 
 #### AI-generated
 

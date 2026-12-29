@@ -1,0 +1,71 @@
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm,amsfonts,amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{enumerate,graphicx}
+\usepackage{xspace}
+\usepackage{boxedminipage}
+\usepackage{url}
+\usepackage{accents}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{subcaption}
+\usepackage{fullpage}
+\usepackage{tikz}
+\usepackage{tikz-network}
+\usepackage{setspace}
+\usepackage{thm-restate}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=violet,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=blue,
+    pdffitwindow=true,
+}\usepackage[capitalize, nameinlink]{cleveref}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\R}{\ensuremath{\mathbb R}}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\capacity}{\text{cap}}
+
+\setstretch{1}
+
+\def\opt{\mathrm{OPT}}
+
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{fact}{Fact}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{assumption}[lemma]{Assumption}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{claim}[lemma]{Claim}
+\newtheorem{proposition}[lemma]{Proposition}
+
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\R}{\ensuremath{\mathbb R}}
+\newcommand{\Z}{\ensuremath{\mathbb Z}}
+\newcommand{\N}{\ensuremath{\mathbb N}}
+\newcommand{\E}[1]{{\mathbb{E}}\left[#1\right]}
+\newcommand{\EE}[2]{{\mathbb{E}}_{#1}\left[#2\right]}
+
+\renewcommand{\P}[1]{{\mathbb{P}}\left[#1\right]}
+\newcommand{\PP}[2]{{\mathbb{P}}_{#1}\left[#2\right]}
+\renewcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\Tr}{\text{Tr}}
+\newcommand{\im}{\text{im}}
+
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{question}{Question}
+\newtheorem{observation}{Observation}
+\newtheorem{definition}[lemma]{Definition}
+%\DeclareMathOperator*{\E}{\mathsf{E}}
+
+\usepackage[backend=bibtex, style=alphabetic, backref=true,maxbibnames=99, url=false]{biblatex} 
+\addbibresource{thintree.bib}
