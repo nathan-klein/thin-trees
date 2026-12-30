@@ -12,7 +12,7 @@ To keep things orderly, please adhere to the following file structure when makin
 #### human-generated
 
 Keep any human-generated content in this folder. Each document should be contained in a folder with TeX, any related Lean or source code, and a README.md describing its contributors and purpose. Append a short description of the folder here.
-* zs-sketch: an attempt at summarizing the flow of OpenAI's proof.
+* zs-sketch: a summary of the flow of OpenAI's proof, assuming the hierarchy theorem of Anari and Oveis Gharan (contributed by [Zi Song Yeoh](https://zscoder.github.io/)). 
 
 #### AI-generated
 
@@ -22,3 +22,4 @@ Keep any AI-generated content in this folder. Append a short description of the 
 ## Further Resources
 
 Add links to relevant content here. 
+* [Anari and Oveis Gharan](https://arxiv.org/pdf/1411.4613): $\text{poly}\log\log(n)$ thin trees, and the basis for the OpenAI approach.
