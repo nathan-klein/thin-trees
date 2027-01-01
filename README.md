@@ -22,4 +22,9 @@ Keep any AI-generated content in this folder. Append a short description of the 
 ## Further Resources
 
 Add links to relevant content here. 
+
+Thin Trees:
 * [Anari and Oveis Gharan](https://arxiv.org/pdf/1411.4613): $\text{poly}\log\log(n)$ thin trees, and the basis for the OpenAI approach.
+
+Kadison-Singer:
+* [Bansal](https://arxiv.org/abs/2612.50729): a simple proof of Kadison-Singer.
